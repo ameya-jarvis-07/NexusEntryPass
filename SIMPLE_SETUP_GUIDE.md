@@ -84,31 +84,40 @@ In your Supabase dashboard:
 
 ## 📝 Step 3: Google Form & Sheets Setup (Google Apps Script)
 
-This syncs every Google Form submission to your Supabase database in real-time.
+This syncs every Google Form submission (including all team members) to your Supabase database in real-time.
 
-1. Create your **Google Form** with questions:
-   - `Full Name`
-   - `Email Address`
-   - `Phone Number`
-   - `College Name`
-   - `Year of Study`
-   - `Branch / Department`
-   - `Event Code` (e.g. `HACK`, `QUIZ`, `DEB`)
-   - `Event Name` (e.g. `Nexus Hackathon`)
+1. Your **Google Form** columns:
+   - `Team Name`
+   - `Team Leader Name`, `Team Leader Email`, `Contact Number`
+   - `College/Institution Name`
+   - `Number of Members in the Team`
+   - `Team Member 2 Name`, `Team Member 2 E-mail`, `Team Member 2 Contact Number`
+   - `Team Member 3 Name`, `Team Member 3 E-Mail`, `Team Member 3 Contact Number`
+   - `Team Member 4 Name`, `Team Member 4 E-Mail`, `Team Member 4 Contact Number`
+   - `GitHub Profile`
+
 2. Go to the **Responses** tab in your Google Form and click **Link to Sheets** (green spreadsheet icon).
 3. In the Google Sheet that opens, click **Extensions** (top menu bar) $\rightarrow$ **Apps Script**.
 4. Delete all existing text in the editor and paste the entire code from [`google-apps-script/sync-registration.gs`](google-apps-script/sync-registration.gs).
+
 5. Click **Project Settings** (gear icon on the left sidebar) $\rightarrow$ scroll down to **Script Properties** $\rightarrow$ click **Add script property**:
    - Property: `SUPABASE_URL` | Value: `https://wuucbvqxtsbqvucmmnid.supabase.co`
-   - Property: `WEBHOOK_SECRET` | Value: `my-secret-passcode-123` (must match what you set in Supabase Secrets)
+   - Property: `SUPABASE_ANON_KEY` | Value: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind1dWNidnF4dHNicXZ1Y21tbmlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyMjk0NTUsImV4cCI6MjEwMjgwNTQ1NX0.OLOQAhIKL6EmZ8F1quXjUTHFkNjKD00RPg1T3WpP_Bw`
+   - Property: `WEBHOOK_SECRET` | Value: `my-secret-passcode-123` *(optional: leave blank if not using)*
    - Property: `HOST_COLLEGE_NAME` | Value: `Your Host College Name` *(optional: students from this college are automatically marked as internal)*
+
 6. Click **Triggers** (alarm clock icon on the left sidebar) $\rightarrow$ click **+ Add Trigger** (bottom right):
    - Choose which function to run: **`onFormSubmitHandler`**
    - Select event source: **`From spreadsheet`**
    - Select event type: **`On form submit`**
    - Click **Save** (and approve the Google permissions popup).
 
+> [!NOTE]
+> **Do you need to click the blue "Deploy" button?**  
+> **NO!** You do **NOT** need to deploy the script as a web app. The **Trigger** you created above runs the script automatically in Google's cloud every time a form is submitted. Just press **Ctrl + S** (Save) and you are all set.
+
 ---
+
 
 ## 💻 Step 4: Run the App on Your Computer
 

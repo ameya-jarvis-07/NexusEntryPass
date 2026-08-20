@@ -70,14 +70,11 @@ export function TicketCard({
                 <strong className="text-slate-200">{formatDate(checkedInAt)}</strong>. Single-entry policy applied.
               </p>
             </div>
-          ) : qrToken ? (
-            <QRCodeDisplay token={qrToken} passId={passId} />
           ) : (
-            <div className="py-8 text-center text-xs text-slate-400">
-              Pass active. Check-in token will be provided at gate.
-            </div>
+            <QRCodeDisplay token={qrToken || passId} passId={passId} />
           )}
         </div>
+
 
         {/* Ticket Details Body */}
         <div className="p-6 space-y-4 text-xs">

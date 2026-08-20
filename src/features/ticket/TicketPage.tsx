@@ -93,7 +93,7 @@ export function TicketPage() {
 
         setPassData({
           visitor_pass_id: pass.visitor_pass_id,
-          qr_token: null, // Note: Direct URL fetch won't have raw token if hash is stored, participant should verify
+          qr_token: pass.visitor_pass_id,
           status: pass.status,
           checked_in: pass.checked_in,
           checked_in_at: pass.checked_in_at,
@@ -106,6 +106,7 @@ export function TicketPage() {
           },
           events: events,
         });
+
       } catch {
         if (isMounted) setFetchError('Failed to load visitor pass.');
       } finally {
