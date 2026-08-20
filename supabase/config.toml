@@ -1,0 +1,27 @@
+project_id = "eventpass"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "auth"]
+
+[db]
+port = 54322
+
+[auth]
+enabled = true
+
+[functions.sync-registration]
+verify_jwt = false
+
+[functions.verify-registration]
+verify_jwt = false
+
+[functions.create-visitor-pass]
+verify_jwt = false
+
+[functions.validate-qr]
+verify_jwt = true
+
+[functions.admin-stats]
+verify_jwt = true
